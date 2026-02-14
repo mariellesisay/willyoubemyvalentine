@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Valentine’s Day</title>
+  <style>
+    :root{
+      --bg1:#fff1f5;
+      --bg2:#ffe4ec;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --accent:#e11d48;
+      --accent2:#fb7185;
+      --ring: rgba(225,29,72,.18);
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(900px 600px at 20% 0%, var(--bg2), transparent 60%),
+                  radial-gradient(900px 600px at 80% 10%, var(--bg1), transparent 55%),
+                  linear-gradient(180deg, #fff, var(--bg1));
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .wrap{ width:min(920px, 100%); }
+    .card{
+      background:var(--card);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:22px;
+      box-shadow: 0 18px 60px rgba(17,24,39,.12);
+      overflow:hidden;
+      position:relative;
+    }
+    .top{
+      padding:32px 28px 18px;
+      background:
+        radial-gradient(520px 220px at 20% 0%, rgba(251,113,133,.22), transparent 62%),
+        radial-gradient(520px 220px at 90% 30%, rgba(225,29,72,.16), transparent 60%);
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      letter-spacing:.2px;
+      color:var(--accent);
+      background: rgba(225,29,72,.08);
+      border: 1px solid rgba(225,29,72,.14);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+    }
+    .badge .dot{
+      width:10px; height:10px;
+      border-radius:50%;
+      background: linear-gradient(180deg, var(--accent2), var(--accent));
+      box-shadow: 0 0 0 6px var(--ring);
+    }
+    h1{
+      margin:16px 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height:1.08;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size: clamp(14px, 1.8vw, 18px);
+      line-height:1.55;
+      max-width: 60ch;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      padding: 0 28px 28px;
+    }
+    @media (max-width: 780px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+    .panel{
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:18px;
+      padding:18px;
+      background: linear-gradient(180deg, rgba(255,241,245,.55), rgba(255,255,255,.9));
+    }
+    .panel h2{
+      margin:0 0 10px;
+      font-size:18px;
+      letter-spacing:-.2px;
+    }
+    .list{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap:10px;
+    }
+    .item{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid rgba(0,0,0,.06);
+      background:#fff;
+    }
+    .icon{
+      width:38px;
+      height:38px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background: rgba(225,29,72,.08);
+      border: 1px solid rgba(225,29,72,.12);
+      flex:0 0 auto;
+      font-size:18px;
+    }
+    .item b{ display:block; margin-bottom:2px; }
+    .item span{ color:var(--muted); font-size:14px; line-height:1.35; }
+    .cta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      align-items:center;
+      margin-top:14px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:14px;
+      font-weight:700;
+      border:1px solid rgba(0,0,0,.08);
+      text-decoration:none;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .08s ease, box-shadow .08s ease, background .08s ease;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn.primary{
+      color:white;
+      border-color: rgba(225,29,72,.55);
+      background: linear-gradient(180deg, var(--accent2), var(--accent));
+      box-shadow: 0 12px 28px rgba(225,29,72,.22);
+    }
+    .btn.ghost{
+      color:var(--accent);
+      background: rgba(225,29,72,.06);
+      border-color: rgba(225,29,72,.18);
+    }
+    .note{
+      font-size:13px;
+      color:var(--muted);
+      margin: 10px 0 0;
+    }
+    .heartbox{
+      border-radius:18px;
+      padding:18px;
+      border:1px solid rgba(0,0,0,.06);
+      background: #fff;
+      position:relative;
+      overflow:hidden;
+      min-height: 240px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .big{
+      font-size: clamp(40px, 6vw, 64px);
+      margin: 10px 0 0;
+      line-height: 1;
+    }
+    .quote{
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height:1.55;
+    }
+    .sig{
+      margin-top:18px;
+      font-weight:700;
+    }
+    .sig small{
+      display:block;
+      font-weight:600;
+      color:var(--muted);
+      margin-top:4px;
+    }
+    .floating{
+      position:absolute;
+      inset:-30px -30px auto auto;
+      width:220px;
+      height:220px;
+      transform: rotate(12deg);
+      opacity:.18;
+      pointer-events:none;
+      filter: blur(.2px);
+    }
+    footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      margin-top:14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="article" aria-label="Valentine's Day card">
+      <div class="top">
+        <div class="badge"><span class="dot" aria-hidden="true"></span> Valentine’s Day</div>
+        <h1>Happy Valentine’s Day 💝</h1>
+        <p class="sub">
+          A little reminder: love doesn’t have to be loud to be real. Celebrate your people — friends, family, or your special someone —
+          and do something that feels like *you*.
+        </p>
+      </div>
+
+      <div class="grid">
+        <section class="panel" aria-label="Ideas">
+          <h2>Easy ways to celebrate today</h2>
+          <ul class="list">
+            <li class="item">
+              <div class="icon" aria-hidden="true">🥂</div>
+              <div>
+                <b>Bubbles & bites</b>
+                <span>Toast to the small wins. Keep it simple: sparkling + a favorite snack board.</span>
+              </div>
+            </li>
+            <li class="item">
+              <div class="icon" aria-hidden="true">🍓</div>
+              <div>
+                <b>Sweet + cozy night</b>
+                <span>Movie, candles, dessert. Bonus points if pajamas are mandatory.</span>
+              </div>
+            </li>
+            <li class="item">
+              <div class="icon" aria-hidden="true">🌹</div>
+              <div>
+                <b>Do one thoughtful thing</b>
+                <span>Send a note, make a call, drop off flowers — tiny effort, big impact.</span>
+              </div>
+            </li>
+            <li class="item">
+              <div class="icon" aria-hidden="true">🚶‍♀️</div>
+              <div>
+                <b>Out & about</b>
+                <span>Take a walk, try a new spot, or do a quick “local date” in your neighborhood.</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="cta">
+            <!-- Replace these links -->
+            <a class="btn primary" href="#" target="_blank" rel="noopener">
+              ❤️ See Valentine’s picks
+            </a>
+            <a class="btn ghost" href="#" target="_blank" rel="noopener">
+              💌 Share this
+            </a>
+          </div>
+          <p class="note">Tip: swap the # links with your website, Linktree, or newsletter URL.</p>
+        </section>
+
+        <aside class="heartbox" aria-label="Message">
+          <svg class="floating" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 21s-7-4.6-9.5-9.1C.6 8.2 2.6 5 6 5c2 0 3.2 1 4 2 0 0 1.3-2 4-2 3.4 0 5.4 3.2 3.5 6.9C19 16.4 12 21 12 21Z"
+              fill="currentColor"/>
+          </svg>
+
+          <div>
+            <div class="big">💗</div>
+            <p class="quote">
+              “Love” is also: showing up, checking in, making space, saying the kind thing first.
+              (And ordering dessert even if you said you wouldn’t.)
+            </p>
+          </div>
+
+          <div class="sig">
+            With love,<br />
+            <span>Ruthie</span>
+            <small>Swap this line with your title, phone, or website</small>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <footer>
+      © <span id="year"></span> • Made with a little extra heart
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
